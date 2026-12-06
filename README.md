@@ -6,7 +6,7 @@ There is **no backend, no database, and no HTTP API**. Image processing, mixing,
 
 Your last session (grid, palette, crop, and uploaded photo) is stored on this device until you click **New** or clear site data.
 
----
+--- 
 
 ## How the app is meant to be used
 

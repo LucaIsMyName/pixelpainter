@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, SwatchBook, Trash2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,6 +9,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createPaintColor, normalizeHex } from "@/lib/color";
+import { cn } from "@/lib/utils";
 import {
   PALETTE_PRESETS,
   paletteFromPreset,
@@ -38,14 +39,18 @@ export function PaletteEditor({ compact = false }: PaletteEditorProps) {
   }
 
   return (
-    <div data-component="PaletteEditor" className="flex min-h-0 flex-col gap-2">
+    <div data-component="PaletteEditor" className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Label>Paint palette</Label>
         <div className="flex items-center gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger
-              className={buttonVariants({ variant: "outline", size: "xs" })}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "xs" }),
+                "justify-start",
+              )}
             >
+              <SwatchBook data-icon="inline-start" />
               Presets
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -63,6 +68,7 @@ export function PaletteEditor({ compact = false }: PaletteEditorProps) {
             type="button"
             variant="outline"
             size="xs"
+            className="justify-start"
             onClick={() =>
               updatePalette([
                 ...state.palette,
@@ -70,14 +76,12 @@ export function PaletteEditor({ compact = false }: PaletteEditorProps) {
               ])
             }
           >
-            <Plus />
+            <Plus data-icon="inline-start" />
             Add
           </Button>
         </div>
       </div>
-      <ul
-        className={`flex flex-col gap-2 ${compact ? "" : "min-h-0 overflow-auto pr-1"}`}
-      >
+      <ul className="flex flex-col gap-2">
         {state.palette.map((paint) => (
           <li
             key={paint.id}

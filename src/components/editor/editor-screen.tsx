@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Crop, ImageUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
@@ -24,7 +25,7 @@ function SidebarPanel({
   return (
     <aside
       className={cn(
-        "flex min-h-0 flex-col gap-4 overflow-auto border-border bg-background p-3",
+        "flex min-h-0 flex-col gap-4 overflow-x-hidden overflow-y-auto border-border bg-background p-3",
         className,
       )}
     >
@@ -65,6 +66,7 @@ function SettingsPanel() {
           type="button"
           variant="outline"
           size="sm"
+          className="w-full justify-start"
           onClick={() => {
             const input = document.createElement("input");
             input.type = "file";
@@ -78,15 +80,18 @@ function SettingsPanel() {
             input.click();
           }}
         >
+          <ImageUp data-icon="inline-start" />
           Replace image
         </Button>
         <Button
           type="button"
           variant="outline"
           size="sm"
+          className="w-full justify-start"
           onClick={goToCrop}
           disabled={!hasSource}
         >
+          <Crop data-icon="inline-start" />
           Adjust crop
         </Button>
       </div>
